@@ -3,32 +3,62 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:PersonalityQuizSQLite.Models"
              x:Class="PersonalityQuizSQLite.Views.TodoListPage"
-             xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
              xmlns:views="clr-namespace:PersonalityQuizSQLite.Views"
-             ios:Page.UseSafeArea="True"
-             Title="Todo"
+             Title="Personality Quiz"
              x:DataType="views:TodoListPage">
-    <Grid RowDefinitions="*,Auto">
-        <!--Change to match questions-->
-        <CollectionView 
-                  VerticalOptions="Fill"
-                  ItemsSource="{Binding Questions}"
-                  SelectionMode="Single"
-                  SelectionChanged="CollectionView_SelectionChanged">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <Image Source="personality_quiz_logo.png"
+               Grid.Row="0"
+               HeightRequest="150"
+               Margin="0,10"
+               Aspect="AspectFit"
+               HorizontalOptions="Center" />
+
+        <CollectionView x:Name="QuestionsCollection"
+                        Grid.Row="1"
+                        ItemsSource="{Binding Questions}"
+                        IsVisible="{Binding IsQuizInProgress}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Question">
-                        <Grid ColumnDefinitions="*, Auto" Padding="20">
-                            <Label Text="{Binding Text}"
-                                   VerticalTextAlignment="Center"/>
-                            <Label Text="{Binding Image}"
-                                   VerticalTextAlignment="Center"/>
-                            <Label Text="{Binding ImageDescription}"
-                                   VerticalTextAlignment="Center"/>
-                        </Grid>
+                    <VerticalStackLayout Padding="20" Spacing="10">
+                        <Image Source="{Binding Image}" HeightRequest="150" Aspect="AspectFit" />
+                        <Label Text="{Binding Text}" HorizontalTextAlignment="Center" FontSize="18" />
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20" Margin="0,10">
+                            <Button Text="True" Clicked="OnTrueClicked" CommandParameter="{Binding .}" WidthRequest="100" />
+                            <Button Text="False" Clicked="OnFalseClicked" CommandParameter="{Binding .}" WidthRequest="100" BackgroundColor="IndianRed" />
+                        </HorizontalStackLayout>
+                        <BoxView HeightRequest="1" Color="LightGray" />
+                    </VerticalStackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <Button Grid.Row="1" Text="Add New Item" Clicked="OnItemAdded"
-                Margin="20"/>
+
+        <VerticalStackLayout Grid.Row="1" 
+                             VerticalOptions="Center" 
+                             HorizontalOptions="Center" 
+                             Padding="30" 
+                             Spacing="20"
+                             IsVisible="{Binding IsQuizFinished}">
+            <Label x:Name="ResultLabel"
+                   Text="{Binding FinalResultText}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+
+            <Button Text="Restart Quiz"
+                    Clicked="OnRestartClicked"
+                    HorizontalOptions="Center"
+                    WidthRequest="200" />
+        </VerticalStackLayout>
+
+        <Label Grid.Row="2" 
+               Text="Brand Consistency: Always Visible" 
+               HorizontalTextAlignment="Center" 
+               Margin="10"
+               IsVisible="{Binding IsQuizInProgress}"
+               FontSize="10"
+               TextColor="Gray" />
     </Grid>
 </ContentPage>

@@ -18,7 +18,6 @@ public static class MauiProgram
 			});
 
 		builder.Services.AddSingleton<TodoListPage>();
-		builder.Services.AddTransient<TodoItemPage>();
 		builder.Services.AddSingleton<PersonalityQuizDatabase>();
 
 		return builder.Build();
